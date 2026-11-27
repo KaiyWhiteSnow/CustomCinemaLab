@@ -226,3 +226,4 @@ __marimo__/
 env
 app/static/movies/
 cinemagoer.db
+/app/static/media

@@ -3,20 +3,20 @@
 {% block page_content %}
 
 <div class="movie-grid">
-    {% for movie in movie_name %}
+    {% for media in media_name %}
         <div class="movie-card">
 
             <div class="movie-poster">
-                <img src="{{ url_for('static', filename=movie.poster) }} "alt="{{ movie.name }}">
+                <img src="{{ url_for('static', filename=media.poster) }} "alt="{{ media.name }}">
 
                 <div class="poster-overlay">
                     
-                    <form action="{{ url_for('online.movie_player', movie_name=movie.name) }}"
+                    <form action="{{ url_for('online.media_player', media_name=media.name) }}"
                         method="POST">
 
                         <input type="hidden"
-                            name="movie_name"
-                            value="{{ movie.id }}">
+                            name="media_name"
+                            value="{{ media.id }}">
 
                         <input type="hidden" name="is_tv" value="true">
 
@@ -25,12 +25,12 @@
                         </button>
                     </form>
 
-                    <form action="{{ url_for('online.movie_player', movie_name=movie.name) }}"
+                    <form action="{{ url_for('online.media_player', media_name=media.name) }}"
                         method="POST">
 
                         <input type="hidden"
-                            name="movie_name"
-                            value="{{ movie.id }}">
+                            name="media_name"
+                            value="{{ media.id }}">
 
                         <button type="submit" class="watch-button">
                             ▶ Watch Movie
@@ -41,8 +41,8 @@
             </div>
 
             <div class="movie-info">
-                <h5>{{ movie.name }}</h5>
-                <p>{{ movie.url }}</p>
+                <h5>{{ media.name }}</h5>
+                <p>{{ media.url }}</p>
             </div>
 
         </div>

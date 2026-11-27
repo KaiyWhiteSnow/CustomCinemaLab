@@ -17,9 +17,9 @@ def defaultRoute():
     if request.method == 'POST':
         
         if request.form.get('online'):
-            return redirect(url_for("online.movies"))
+            return redirect(url_for("online.medias"))
         
         if request.form.get('offline'):
-            return redirect(url_for("offline.movies"))
+            return redirect(url_for("offline.medias"))
     
     return render_template("index.html")
