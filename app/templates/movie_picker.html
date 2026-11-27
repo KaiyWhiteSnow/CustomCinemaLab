@@ -10,6 +10,21 @@
                 <img src="{{ url_for('static', filename=movie.poster) }} "alt="{{ movie.name }}">
 
                 <div class="poster-overlay">
+                    
+                    <form action="{{ url_for('online.movie_player', movie_name=movie.name) }}"
+                        method="POST">
+
+                        <input type="hidden"
+                            name="movie_name"
+                            value="{{ movie.id }}">
+
+                        <input type="hidden" name="is_tv" value="true">
+
+                        <button type="submit" class="watch-button">
+                            ▶ Watch Series
+                        </button>
+                    </form>
+
                     <form action="{{ url_for('online.movie_player', movie_name=movie.name) }}"
                         method="POST">
 
@@ -21,6 +36,7 @@
                             ▶ Watch Movie
                         </button>
                     </form>
+                
                 </div>
             </div>
 
