@@ -23,8 +23,7 @@ def series():
                 "series_search.html",
                 error="Please enter a series name."
             )
-
-        # Search IMDb for TV series
+            
         search_results = json.loads(imdb.search(series_name, tv=True))
 
         results = search_results.get("results", [])
@@ -35,7 +34,6 @@ def series():
                 error="Series not found."
             )
 
-        # Get the first matching result
         first_result = results[0]
 
         imdb_id = first_result.get("id") or _extract_imdb_id(
@@ -77,19 +75,19 @@ def series_player(series_name: str, season: int, episode: int):
 @Online.route("/movies/", methods=["GET", "POST"])
 def movies():
     if request.method == "POST":
-        imdb = IMDB()
         movie = request.form.get("movie")
-        json_results = json.loads(imdb.get_by_name(movie))
-        id = _extract_imdb_id(json_results['url']) if json_results else None
-
-        if id:
-            print(f"Playing the first result: {json_results['name']}")
-
-            return redirect(url_for("online.movie_player", movie_name=movie, vid_url="https://vidsrc.mov/embed/movie/" + id))
-        else:
-            return render_template("movie_search.html", error="Movie not found.")
+        
+        return redirect(url_for("online.movie_list", movie_name=movie))
 
     return render_template("movie_search.html")
+
+
+@Online.route("/movies/<movie_name>/list", methods=["GET", "POST"])
+def movie_list(movie_name: str):
+    imdb = IMDB()
+    json_results = json.loads(imdb.search(movie_name))
+
+    return render_template("movie_picker.html", movie_name=json_results["results"])
 
 
 @Online.route("/movies/search/<movie_name>", methods=["GET", "POST"])
@@ -102,4 +100,5 @@ def search_movies(movie_name: str):
 
 @Online.route("/movies/<movie_name>/", methods=["GET", "POST"])
 def movie_player(movie_name:str):
-    return render_template("movie_player_online.html", movie_name=movie_name, vid_url=request.args.get('vid_url'))
+    id = _extract_imdb_id(request.form.get('movie_name'))
+    return render_template("movie_player_online.html", movie_name=movie_name, vid_url="https://vidsrc.mov/embed/movie/" + id)

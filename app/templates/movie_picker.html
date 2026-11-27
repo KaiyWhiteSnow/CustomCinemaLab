@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+{% block page_content %}
+
+<div class="movie-grid">
+    {% for movie in movie_name %}
+        <div class="movie-card">
+
+            <div class="movie-poster">
+                <img src="{{ url_for('static', filename=movie.poster) }} "alt="{{ movie.name }}">
+
+                <div class="poster-overlay">
+                    <form action="{{ url_for('online.movie_player', movie_name=movie.name) }}"
+                        method="POST">
+
+                        <input type="hidden"
+                            name="movie_name"
+                            value="{{ movie.id }}">
+
+                        <button type="submit" class="watch-button">
+                            ▶ Watch Movie
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="movie-info">
+                <h5>{{ movie.name }}</h5>
+                <p>{{ movie.url }}</p>
+            </div>
+
+        </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}
