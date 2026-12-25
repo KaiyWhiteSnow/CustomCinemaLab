@@ -226,3 +226,5 @@ __marimo__/
 env
 app/static/movies/
 cinemagoer.db
+app/static/media/Spider-man: Brand new day.mp4
+app/sus.py
